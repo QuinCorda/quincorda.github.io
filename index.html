@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuinCorda Operativ Konsult – Processförbättring, produktion, lager, inköp och data</title>
+  <meta name="description" content="QuinCorda Operativ Konsult hjälper små och medelstora företag i Skåne att förbättra produktion, lager, inköp, arbetsstruktur, Lean/Six Sigma-inspirerat förbättringsarbete, ERP-data och Power BI-rapportering." />
+  <meta name="keywords" content="operativ konsult Skåne, processförbättring produktion, verksamhetsutveckling lager, Lean Six Sigma Skåne, produktionsutveckling, lagerflöde, inköpsanalys, Power BI rapportering, ERP data, maskinstopp, kvalitet, arbetsstruktur" />
+  <style>
+    :root {
+      --navy: #0f2238;
+      --blue: #2563eb;
+      --blue-2: #0f6fff;
+      --soft-blue: #eaf1ff;
+      --green: #10b981;
+      --grey: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --dark: #111827;
+      --border: #e2e8f0;
+      --shadow: 0 18px 45px rgba(15, 34, 56, 0.10);
+      --radius: 22px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, Arial, Helvetica, sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .logo-img { width: 128px; height: 48px; object-fit: contain; display: block; }
+    .logo-text { display: grid; line-height: 1.1; }
+    .logo-text strong { color: var(--navy); font-size: 1.02rem; letter-spacing: -0.02em; }
+    .logo-text span { color: var(--grey); font-size: 0.78rem; font-weight: 700; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; color: #334155; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 18px; border-radius: 999px; font-weight: 800; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 34px rgba(37, 99, 235, 0.28); }
+    .btn-secondary { background: white; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+    .hero {
+      padding: 94px 0 74px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.13), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(16, 185, 129, 0.10), transparent 28%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px;
+      background: var(--soft-blue); color: var(--blue); font-weight: 900; font-size: 0.86rem; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.065em; color: var(--navy); margin-bottom: 24px; }
+    .hero p { font-size: 1.15rem; color: #475569; max-width: 700px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 700px; }
+    .mini-card { background: white; padding: 18px; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(15, 34, 56, 0.06); }
+    .mini-card strong { display: block; color: var(--navy); font-size: 1.04rem; margin-bottom: 4px; }
+    .mini-card span { color: var(--grey); font-size: 0.9rem; }
+
+    .brand-panel { background: white; border: 1px solid var(--border); border-radius: 30px; box-shadow: var(--shadow); padding: 28px; }
+    .brand-card { background: linear-gradient(180deg, #ffffff, #f8fafc); border: 1px solid var(--border); border-radius: 26px; padding: 28px; text-align: center; margin-bottom: 20px; }
+    .brand-card img { width: min(100%, 430px); height: auto; display: block; margin: 0 auto; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 16px; }
+    .dash-header h3 { color: var(--navy); font-size: 1.15rem; }
+    .status { background: #dcfce7; color: #166534; padding: 7px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 900; }
+    .bars { display: grid; gap: 13px; }
+    .bar-row { display: grid; grid-template-columns: 126px 1fr auto; align-items: center; gap: 12px; font-size: 0.9rem; color: #475569; }
+    .bar { height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); border-radius: 999px; }
+    .note-card { background: var(--navy); color: white; padding: 20px; border-radius: 20px; margin-top: 20px; }
+    .note-card strong { display: block; margin-bottom: 6px; font-size: 1.02rem; }
+    .note-card p { color: #dbeafe; font-size: 0.94rem; margin: 0; }
+
+    section { padding: 82px 0; }
+    .section-head { max-width: 780px; margin-bottom: 42px; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-label { color: var(--blue); font-weight: 900; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.045em; margin-bottom: 18px; }
+    .section-head p, .lead { color: #475569; font-size: 1.06rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: 0 12px 32px rgba(15, 34, 56, 0.06); }
+    .icon { width: 48px; height: 48px; border-radius: 16px; background: var(--soft-blue); color: var(--blue); display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 18px; }
+    .card h3 { color: var(--navy); font-size: 1.18rem; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .card p { color: #475569; }
+
+    .services, .packages { background: var(--light); }
+    .service-card { display: flex; flex-direction: column; gap: 16px; }
+    .service-card ul { list-style: none; display: grid; gap: 9px; margin-top: 4px; }
+    .service-card li { color: #475569; display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; }
+    .service-card li::before { content: "✓"; color: var(--green); font-weight: 900; }
+
+    .method-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .highlight-box { padding: 34px; background: linear-gradient(135deg, var(--navy), #173b63); border-radius: 30px; color: white; position: sticky; top: 104px; box-shadow: var(--shadow); }
+    .highlight-box h3 { font-size: 1.7rem; line-height: 1.12; margin-bottom: 18px; letter-spacing: -0.03em; }
+    .highlight-box p { color: #dbeafe; margin-bottom: 20px; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.16); padding: 8px 11px; border-radius: 999px; color: #e0f2fe; font-size: 0.88rem; font-weight: 800; }
+    .steps { display: grid; gap: 16px; }
+    .step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: 20px; background: white; }
+    .step-number { width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; background: var(--navy); color: white; font-weight: 900; }
+    .step h3 { color: var(--navy); margin-bottom: 4px; }
+    .step p { color: #475569; }
+
+    .result-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .result-item { background: white; border: 1px solid var(--border); border-radius: 18px; padding: 18px; font-weight: 900; color: var(--navy); text-align: center; box-shadow: 0 10px 24px rgba(15, 34, 56, 0.05); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    .about-panel { background: var(--light); border: 1px solid var(--border); border-radius: 30px; padding: 34px; }
+    .team-list { display: grid; gap: 16px; }
+    .team-item { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+    .team-item h3 { color: var(--navy); margin-bottom: 6px; }
+    .team-item p { color: #475569; }
+    .values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; }
+    .value { background: white; border: 1px solid var(--border); padding: 16px; border-radius: 18px; font-weight: 900; color: var(--navy); text-align: center; }
+    .price { display: inline-block; margin: 10px 0 14px; font-weight: 900; color: var(--blue); background: var(--soft-blue); padding: 8px 12px; border-radius: 999px; }
+
+    .why-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 30px; align-items: center; }
+    .check-list { list-style: none; display: grid; gap: 14px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; background: white; border: 1px solid var(--border); border-radius: 18px; padding: 18px; color: #475569; }
+    .check-list li::before { content: "✓"; width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center; background: #dcfce7; color: #166534; flex: 0 0 auto; font-weight: 900; }
+
+    .contact { background: linear-gradient(135deg, var(--navy), #173b63); color: white; }
+    .contact h2, .contact .section-label { color: white; }
+    .contact .section-head p { color: #dbeafe; }
+    .contact-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 34px; align-items: start; }
+    .contact-info { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 28px; padding: 30px; }
+    .contact-logo { background: white; border-radius: 20px; padding: 16px; margin-bottom: 18px; }
+    .contact-logo img { width: min(100%, 280px); display: block; }
+    .contact-info h3 { margin-bottom: 14px; font-size: 1.35rem; }
+    .contact-info p { color: #dbeafe; margin-bottom: 16px; }
+    .contact-info a { color: white; font-weight: 800; }
+    form { background: white; color: var(--dark); border-radius: 28px; padding: 30px; display: grid; gap: 16px; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { font-weight: 900; color: var(--navy); font-size: 0.92rem; display: block; margin-bottom: 7px; }
+    input, select, textarea { width: 100%; padding: 14px 15px; border: 1px solid var(--border); border-radius: 14px; font: inherit; outline: none; background: #f8fafc; transition: 0.2s ease; }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); background: white; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09); }
+    textarea { min-height: 140px; resize: vertical; }
+    .form-note { color: #64748b; font-size: 0.9rem; }
+
+    footer { padding: 34px 0; background: #071322; color: #cbd5e1; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .footer-brand strong { color: white; display: block; margin-bottom: 4px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 940px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 72px; }
+      .hero-grid, .method-wrap, .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: repeat(2, 1fr); }
+      .values, .mini-stats { grid-template-columns: 1fr; }
+      .highlight-box { position: static; }
+    }
+    @media (max-width: 560px) {
+      .nav { height: 72px; }
+      .logo-img { width: 92px; height: 40px; }
+      .logo-text span { display: none; }
+      .logo-text strong { font-size: 0.92rem; }
+      h1 { font-size: 2.25rem; }
+      section { padding: 62px 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#hem" aria-label="QuinCorda Operativ Konsult">
+        <img class="logo-img" src="quincorda_logo_web.png" alt="QuinCorda Operativ Konsult logo" />
+        <span class="logo-text"><strong>QuinCorda</strong><span>Operativ Konsult</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="#tjanster">Tjänster</a>
+        <a href="#metod">Så arbetar vi</a>
+        <a href="#om-oss">Om oss</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn-primary" href="#kontakt">Boka första dialogen</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hem">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">⚙️ Operativ utveckling • Produktion • Lager • Inköp • Data</div>
+          <h1>Praktisk verksamhetsutveckling för produktion, lager och inköp</h1>
+          <p>
+            QuinCorda Operativ Konsult hjälper små och medelstora företag i Skåne att skapa bättre struktur,
+            effektivare arbetsflöden och tydligare beslutsunderlag. Vi kombinerar praktisk erfarenhet från industrin
+            med inköps-, system- och dataförståelse.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Boka en första dialog</a>
+            <a class="btn btn-secondary" href="#tjanster">Se tjänsterna</a>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-card"><strong>Mindre kaos</strong><span>Tydligare ansvar, rutiner och prioriteringar.</span></div>
+            <div class="mini-card"><strong>Färre stopp</strong><span>Fokus på flaskhalsar och återkommande driftproblem.</span></div>
+            <div class="mini-card"><strong>Bättre styrning</strong><span>Kvalitet, flöde, data och uppföljning i samma bild.</span></div>
+          </div>
+        </div>
+
+        <div class="brand-panel" aria-label="QuinCorda och förbättringsöversikt">
+          <div class="brand-card"><img src="quincorda_logo_web.png" alt="QuinCorda Operativ Konsult logo" /></div>
+          <div class="dash-header"><h3>Exempel på analysområden</h3><span class="status">Strukturerad genomlysning</span></div>
+          <div class="bars">
+            <div class="bar-row"><span>Produktion</span><div class="bar"><span style="width: 82%"></span></div><strong>Flöde</strong></div>
+            <div class="bar-row"><span>Lager</span><div class="bar"><span style="width: 74%"></span></div><strong>Struktur</strong></div>
+            <div class="bar-row"><span>Inköp</span><div class="bar"><span style="width: 68%"></span></div><strong>Kontroll</strong></div>
+            <div class="bar-row"><span>Data</span><div class="bar"><span style="width: 79%"></span></div><strong>Insikt</strong></div>
+          </div>
+          <div class="note-card">
+            <strong>Vi börjar där problemen märks mest.</strong>
+            <p>På golvet, i systemen, i flödet och i kommunikationen mellan människor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-label">Problem vi löser</div>
+          <h2>Känner ni igen problemen?</h2>
+          <p>Många företag har kompetenta medarbetare och fungerande system — men ändå uppstår stopp, stress, dubbelarbete, otydligt ansvar, kvalitetsbrister och bristande överblick. Vi hjälper er att hitta orsakerna bakom problemen.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="icon">🧭</div><h3>Otydliga arbetsflöden</h3><p>Arbetsuppgifter, ansvar och prioriteringar är inte alltid tydliga i vardagen.</p></article>
+          <article class="card"><div class="icon">🛠️</div><h3>Maskinstopp och driftstörningar</h3><p>Återkommande stopp påverkar kvalitet, kvantitet, leverans och arbetsmiljö.</p></article>
+          <article class="card"><div class="icon">📦</div><h3>Bristande struktur i lager och inköp</h3><p>Inköp, lagerdata och leverantörsuppföljning kan ofta förbättras med bättre analys.</p></article>
+          <article class="card"><div class="icon">🌱</div><h3>Stress och arbetskaos</h3><p>När kommunikationen brister påverkas både personal, chefer och resultat.</p></article>
+          <article class="card"><div class="icon">📊</div><h3>Data utan tydlig överblick</h3><p>Företag har ofta data i ERP, Excel och andra system, men saknar tydliga rapporter.</p></article>
+          <article class="card"><div class="icon">🤝</div><h3>Svag koppling mellan chef och personal</h3><p>Vi stöttar chefer i tydligare kommunikation, motivation och tryggare struktur.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="tjanster">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Tjänster</div>
+          <h2>Konkreta insatser för bättre flöde, struktur och beslut</h2>
+          <p>Vi arbetar praktiskt, stegvis och nära verksamheten. Målet är att hitta förbättringar som passar företagets verklighet.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card service-card"><div class="icon">🔎</div><h3>Operational Improvement Audit</h3><p>En praktisk genomlysning av produktion, lager, inköp, arbetsstruktur och dataflöden.</p><ul><li>Processanalys</li><li>Flaskhalsar och slöseri</li><li>Maskinstopp och driftstörningar</li><li>Kvalitet, kvantitet och variation</li><li>Förbättringsplan</li></ul></article>
+          <article class="card service-card"><div class="icon">🏭</div><h3>Processförbättring inom produktion och lager</h3><p>Vi analyserar hur arbetet fungerar i vardagen och föreslår förbättringar som skapar bättre flöde.</p><ul><li>Lagerflöde</li><li>Produktionsflöde</li><li>Materialflöde</li><li>Avvikelsehantering</li><li>Tydligare arbetsrutiner</li></ul></article>
+          <article class="card service-card"><div class="icon">🧾</div><h3>Inköpsanalys och leverantörsuppföljning</h3><p>Vi hjälper företag att få bättre kontroll på inköp, leverantörer, kostnader och uppföljning.</p><ul><li>Inköpsflöde</li><li>Leverantörsanalys</li><li>Kostnadskontroll</li><li>Orderstruktur</li><li>Uppföljning</li></ul></article>
+          <article class="card service-card"><div class="icon">💻</div><h3>ERP, affärssystem och Power BI</h3><p>Vi hjälper företag att använda befintlig data från affärssystem för bättre beslutsunderlag.</p><ul><li>M3, Visma, SPCS och Baan</li><li>Power BI dashboards</li><li>KPI-rapporter</li><li>Inköpsdata och lagerdata</li><li>Produktionsdata</li></ul></article>
+          <article class="card service-card"><div class="icon">👥</div><h3>Ledarskapsstöd och personalstruktur</h3><p>Vi stöttar chefer och arbetsledare i bättre kommunikation, tydligare ansvar och mindre stress.</p><ul><li>Motivation av personal</li><li>Arbetsfördelning</li><li>Skiftorganisation</li><li>Kommunikation mellan chef och medarbetare</li><li>Minskning av stress och otydlighet</li></ul></article>
+          <article class="card service-card"><div class="icon">♻️</div><h3>Lean/Six Sigma-inspirerade förbättringar</h3><p>Vi använder ett praktiskt förbättringstänk för att analysera slöseri, variation, kvalitetsproblem och återkommande avvikelser.</p><ul><li>Identifiering av slöseri</li><li>Grundorsaksanalys</li><li>Standardiserade arbetssätt</li><li>Förbättring av kvalitet och produktivitet</li><li>Strukturerad uppföljning</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metod">
+      <div class="container method-wrap">
+        <div class="highlight-box">
+          <h3>Vi fokuserar på verkligheten — inte bara teorin.</h3>
+          <p>Förbättringar fungerar bäst när de bygger på hur arbetet faktiskt sker i vardagen: i produktionen, på lagret, i inköpsflödet, i systemen och mellan människor.</p>
+          <div class="pill-list"><span class="pill">Processer</span><span class="pill">Människor</span><span class="pill">Maskiner</span><span class="pill">Data</span><span class="pill">Inköp</span><span class="pill">Struktur</span><span class="pill">Kvalitet</span></div>
+        </div>
+        <div>
+          <div class="section-head"><div class="section-label">Så arbetar vi</div><h2>En tydlig metod i fem steg</h2><p>Vi börjar enkelt, analyserar rätt saker och presenterar konkreta åtgärder som går att förstå och genomföra.</p></div>
+          <div class="steps">
+            <div class="step"><div class="step-number">1</div><div><h3>Första dialog</h3><p>Vi börjar med att förstå företagets situation, problem och mål.</p></div></div>
+            <div class="step"><div class="step-number">2</div><div><h3>Observation och analys</h3><p>Vi går igenom processer, arbetsflöden, inköp, lager, data och personalstruktur.</p></div></div>
+            <div class="step"><div class="step-number">3</div><div><h3>Förbättringsområden</h3><p>Vi identifierar flaskhalsar, dolda kostnader, stopp, kvalitetsvariationer, slöseri och otydliga rutiner.</p></div></div>
+            <div class="step"><div class="step-number">4</div><div><h3>Förbättringsplan</h3><p>Vi presenterar konkreta åtgärder som kan genomföras stegvis.</p></div></div>
+            <div class="step"><div class="step-number">5</div><div><h3>Uppföljning</h3><p>Vi kan hjälpa till med rapporter, dashboards och fortsatt förbättringsarbete.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="resultat">
+      <div class="container">
+        <div class="section-head center"><div class="section-label">Resultat</div><h2>Det här fokuserar vi på att förbättra</h2><p>Vi lovar inte snabba mirakel. Vi arbetar strukturerat, praktiskt och datadrivet för att hitta förbättringar som passar företagets verklighet.</p></div>
+        <div class="result-grid"><div class="result-item">Färre driftstopp</div><div class="result-item">Bättre kvalitet</div><div class="result-item">Högre kvantitet</div><div class="result-item">Tydligare ansvar</div><div class="result-item">Bättre arbetsflöde</div><div class="result-item">Mindre stress</div><div class="result-item">Starkare inköpskontroll</div><div class="result-item">Bättre beslutsunderlag</div><div class="result-item">Lägre slöseri</div><div class="result-item">Mer strukturerad vardag</div></div>
+      </div>
+    </section>
+
+    <section id="om-oss">
+      <div class="container about-grid">
+        <div>
+          <div class="section-head">
+            <div class="section-label">Om oss</div>
+            <h2>Ett familjebaserat konsultteam med praktisk och analytisk styrka</h2>
+            <p>QuinCorda Operativ Konsult drivs som en enskild firma med ett familjebaserat arbetssätt. Vi kombinerar erfarenhet från industri, produktion, lager, inköp, affärssystem och dataanalys.</p>
+          </div>
+          <p class="lead">Vår styrka är att vi ser verksamheten från flera perspektiv: golvet, flödet, systemen, inköpen, ledarskapet och människorna i den dagliga driften.</p>
+          <div class="values"><div class="value">Praktiskt</div><div class="value">Tydligt</div><div class="value">Datadrivet</div><div class="value">Mänskligt</div><div class="value">Strukturerat</div></div>
+        </div>
+        <div class="about-panel">
+          <div class="team-list">
+            <div class="team-item"><h3>Petar Dojcinovic – operativ utveckling</h3><p>Fokus på produktion, lager, materialflöde, arbetsrutiner, processförbättringar, motivation av personal, skiftorganisation och praktisk problemlösning i vardagen.</p></div>
+            <div class="team-item"><h3>Silvija Dojcinovic – inköp, system och analys</h3><p>Fokus på inköp, leverantörsuppföljning, affärssystem, ERP-data, Power BI, rapportering, kostnadsanalys och bättre beslutsunderlag.</p></div>
+            <div class="team-item"><h3>Gemensam styrka</h3><p>Vi binder ihop människor, processer, inköp, ERP-data och tydliga rapporter för bättre beslut.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="packages" id="paket">
+      <div class="container">
+        <div class="section-head center"><div class="section-label">Upplägg</div><h2>Exempel på hur vi kan börja</h2><p>Vi börjar med en dialog där vi går igenom företagets behov, utmaningar och mål. Pris, omfattning och upplägg bestäms efter samtal.</p></div>
+        <div class="grid-2">
+          <article class="card"><h3>Första dialog</h3><span class="price">Kontakta oss</span><p>Ett första samtal där vi lyssnar på era behov, förstår er situation och bedömer hur vi kan hjälpa er vidare.</p></article>
+          <article class="card"><h3>Mini Audit</h3><span class="price">Enligt överenskommelse</span><p>En mindre analys av ett specifikt problemområde, exempelvis lagerflöde, inköp, arbetsstruktur eller produktionsstopp.</p></article>
+          <article class="card"><h3>Operational Improvement Audit</h3><span class="price">Enligt överenskommelse</span><p>En bredare genomlysning av processer, inköp, produktion, lager, personalstruktur och rapportering.</p></article>
+          <article class="card"><h3>Månatlig uppföljning</h3><span class="price">Enligt överenskommelse</span><p>Löpande stöd för förbättringsarbete, KPI:er, rapportering och uppföljning.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="varfor">
+      <div class="container why-grid">
+        <div class="section-head"><div class="section-label">Varför QuinCorda?</div><h2>Vi ser kopplingen mellan golvet, systemen och ledarskapet</h2><p>Vi kombinerar praktisk erfarenhet från industri och lager med kunskap inom inköp, ERP-system och Power BI. Det gör att vi kan förstå både människorna på golvet, chefernas utmaningar och siffrorna i systemen.</p></div>
+        <ul class="check-list"><li>Vi förstår vardagen i produktion och lager.</li><li>Vi ser samband mellan människor, processer, maskiner, inköp och data.</li><li>Vi arbetar konkret, jordnära och stegvis.</li><li>Vi fokuserar på verkliga förbättringar, inte mer administration.</li><li>Vi hjälper företag att skapa bättre struktur, tydligare ansvar och lugnare arbetsflöde.</li></ul>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-head"><div class="section-label">Kontakt</div><h2>Vill ni förbättra struktur, flöde och resultat?</h2><p>Kontakta oss för en första dialog. Beskriv kort vilka utmaningar ni har inom produktion, lager, inköp, personalstruktur eller datauppföljning.</p></div>
+          <div class="contact-info">
+            <div class="contact-logo"><img src="quincorda_logo_web.png" alt="QuinCorda Operativ Konsult logo" /></div>
+            <h3>QuinCorda Operativ Konsult</h3>
+            <p><strong>Företagsform:</strong> Enskild firma</p>
+            <p><strong>Plats:</strong> Skåne, Sverige</p>
+            <p><strong>Kontakt:</strong><br><a href="tel:+46703626388">+46 70 362 63 88</a> – Petar Dojcinovic<br><a href="tel:+46762132243">+46 76 213 22 43</a> – Silvija Dojcinovic</p>
+            <p><strong>E-post:</strong><br><a href="mailto:pdojcinovic@proton.me">pdojcinovic@proton.me</a></p>
+          </div>
+        </div>
+
+        <form action="mailto:pdojcinovic@proton.me" method="post" enctype="text/plain">
+          <div class="form-grid"><div><label for="name">Namn</label><input id="name" name="Namn" type="text" placeholder="Ditt namn" required /></div><div><label for="company">Företag</label><input id="company" name="Företag" type="text" placeholder="Företagsnamn" /></div></div>
+          <div class="form-grid"><div><label for="email">E-post</label><input id="email" name="E-post" type="email" placeholder="namn@foretag.se" required /></div><div><label for="phone">Telefon</label><input id="phone" name="Telefon" type="tel" placeholder="Telefonnummer" /></div></div>
+          <div><label for="need">Vad behöver ni hjälp med?</label><select id="need" name="Behov"><option>Produktion</option><option>Lager</option><option>Inköp</option><option>ERP / Power BI</option><option>Lean/Six Sigma-inspirerat förbättringsarbete</option><option>Personalstruktur</option><option>Maskinstopp</option><option>Annat</option></select></div>
+          <div><label for="message">Meddelande</label><textarea id="message" name="Meddelande" placeholder="Beskriv kort er situation..."></textarea></div>
+          <button class="btn btn-primary" type="submit">Skicka förfrågan</button>
+          <p class="form-note">Formuläret öppnar besökarens e-postprogram. För en helt professionell publicering bör det senare kopplas till ett formulärsystem.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-brand"><strong>QuinCorda Operativ Konsult</strong><span>Praktisk verksamhetsutveckling för produktion, lager, inköp och operativ struktur.</span></div>
+      <div class="footer-links"><a href="#hem">Hem</a><a href="#tjanster">Tjänster</a><a href="#om-oss">Om oss</a><a href="#kontakt">Kontakt</a></div>
+    </div>
+  </footer>
+</body>
+</html>
